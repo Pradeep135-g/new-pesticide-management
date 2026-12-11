@@ -1,0 +1,605 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Library — AgriSafe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B5E20',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F5E9',
+        'on-primary-container': '#0C5216',
+        'secondary': '#4CAF50',
+        'on-secondary': '#002203',
+        'secondary-container': '#C8FFC0',
+        'on-secondary-container': '#003909',
+        'success': '#1B5E20',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#0C5216',
+        'warning': '#F9A825',
+        'on-warning': '#191D17',
+        'warning-container': '#FFF8E1',
+        'on-warning-container': '#4A2C00',
+        'error': '#C62828',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEBEE',
+        'on-error-container': '#690005',
+        'background': '#F7F8F4',
+        'on-background': '#191D17',
+        'surface': '#FFFFFF',
+        'on-surface': '#191D17',
+        'surface-variant': '#EFF2E9',
+        'on-surface-variant': '#444841',
+        'outline': '#747871',
+        'outline-variant': '#DCE5D6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Logged-In Top Navigation Bar (Library Active) -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+
+        <div class="flex items-center gap-gutter-xl">
+          <a href="#dashboard" class="flex items-center gap-2.5 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">eco</span>
+            </span>
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">AgriSafe</span>
+          </a>
+
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
+            <a href="#dashboard" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Dashboard</span>
+            </a>
+            <a href="#library" aria-current="page" class="px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Library</span>
+            </a>
+            <a href="#spray-planner" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Spray Planner</span>
+            </a>
+            <a href="#records" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Records</span>
+            </a>
+            <a href="#reports" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Reports</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm lg:gap-gutter-md">
+          <div>
+            <label for="nav-farm-selector" class="sr-only">Select Farm</label>
+            <select id="nav-farm-selector" aria-label="Select farm in navbar" class="rounded border border-outline-variant bg-background text-on-surface font-label text-label-md py-2 pl-3 pr-8 hover:border-outline focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change">
+              <option value="sahyadri">Sahyadri Orchards · Nashik</option>
+              <option value="godavari">Godavari Vineyards · Dindori</option>
+              <option value="all">All Farms (2)</option>
+            </select>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface-variant hover:bg-surface-variant hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute top-1 right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-error text-on-error tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">3</span>
+            </span>
+          </button>
+
+          <button type="button" class="flex items-center gap-2 p-1 pr-2 rounded-full hover:bg-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary font-label text-label-md">PK</span>
+            <span class="hidden lg:flex flex-col items-start text-left">
+              <span class="font-label text-label-md text-on-surface">Pradeep Kulkarni</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Farm Owner</span>
+            </span>
+            <span class="material-symbols-outlined text-on-surface-variant text-title-lg" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content: Left Sidebar (280px) + Product Grid Area -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-lg lg:py-gutter-xl flex flex-col lg:flex-row gap-gutter-lg items-start">
+
+      <!-- Left Filter Sidebar (~280px) -->
+      <aside aria-label="Product filters" class="w-full lg:w-72 shrink-0 bg-surface border border-outline-variant rounded-md shadow-sm p-6 flex flex-col gap-5">
+        <div class="flex items-center justify-between pb-3 border-b border-outline-variant">
+          <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Filters</h2>
+          <button type="button" id="reset-filters" class="font-label text-label-md text-primary hover:underline">Reset all</button>
+        </div>
+
+        <!-- Favourites Link -->
+        <button type="button" id="fav-filter-btn" aria-pressed="false" class="w-full flex items-center justify-between px-3 py-2.5 rounded border border-outline-variant bg-background hover:bg-surface-variant text-on-surface transition-colors duration-state-change">
+          <span class="flex items-center gap-2 font-label text-label-md">
+            <span class="material-symbols-outlined text-title-lg text-error" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+            <span>Favourites</span>
+          </span>
+          <span id="fav-count" class="font-label text-label-md text-on-surface-variant tabular-nums">2</span>
+        </button>
+
+        <!-- Restricted-use only toggle -->
+        <div class="flex items-center justify-between gap-3 py-2 border-y border-outline-variant">
+          <label for="restricted-toggle" class="font-label text-label-md text-on-surface cursor-pointer">Restricted-use only</label>
+          <input id="restricted-toggle" type="checkbox" class="h-5 w-5 rounded border-outline text-error focus:ring-error cursor-pointer">
+        </div>
+
+        <!-- Crop Filter -->
+        <div class="flex flex-col gap-1.5">
+          <label for="filter-crop" class="font-label text-label-md text-on-surface">Crop</label>
+          <select id="filter-crop" class="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="all">All crops</option>
+            <option value="Grapes">Table Grapes</option>
+            <option value="Pomegranate">Pomegranate</option>
+            <option value="Tomato">Tomato</option>
+            <option value="Chilli">Chilli</option>
+            <option value="Cotton">Cotton</option>
+            <option value="Soybean">Soybean</option>
+            <option value="Paddy">Paddy</option>
+          </select>
+        </div>
+
+        <!-- Pest Filter -->
+        <div class="flex flex-col gap-1.5">
+          <label for="filter-pest" class="font-label text-label-md text-on-surface">Target pest / disease</label>
+          <select id="filter-pest" class="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="all">All pests &amp; diseases</option>
+            <option value="Sucking pests">Aphids, Jassids &amp; Thrips</option>
+            <option value="Fungal">Downy Mildew &amp; Blight</option>
+            <option value="Caterpillars">Bollworm &amp; Pod Borer</option>
+            <option value="Soil">Termites &amp; Stem Borer</option>
+          </select>
+        </div>
+
+        <!-- Active Ingredient Filter -->
+        <div class="flex flex-col gap-1.5">
+          <label for="filter-ai" class="font-label text-label-md text-on-surface">Active ingredient</label>
+          <select id="filter-ai" class="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="all">All active ingredients</option>
+            <option value="Azoxystrobin">Azoxystrobin</option>
+            <option value="Imidacloprid">Imidacloprid</option>
+            <option value="Chlorpyrifos">Chlorpyrifos</option>
+            <option value="Mancozeb">Mancozeb</option>
+            <option value="Emamectin">Emamectin Benzoate</option>
+            <option value="Monocrotophos">Monocrotophos</option>
+          </select>
+        </div>
+      </aside>
+
+      <!-- Main Area: Search Bar, Count + Sort, Product Cards Grid, Pagination -->
+      <main class="flex-1 w-full flex flex-col gap-gutter-lg">
+
+        <!-- Page Title & Large Search Bar -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-on-background text-balance" data-design-text-token="headline-lg">
+              Pesticide &amp; Label Library
+            </h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              CIBRC-registered formulations, crop approvals, and Pre-Harvest Interval (PHI) limits.
+            </p>
+          </div>
+
+          <!-- Large Search Bar -->
+          <div class="relative">
+            <label for="library-search" class="sr-only">Search products, active ingredients, or CIBRC numbers</label>
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-headline-md" aria-hidden="true">search</span>
+            <input id="library-search" type="search" placeholder="Search by product name, active ingredient, crop, or CIBRC number..." class="w-full rounded-md border border-outline-variant bg-surface pl-12 pr-4 py-3.5 shadow-sm font-body text-body-lg text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </div>
+
+        <!-- Result Count & Sort Dropdown -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <p id="result-count" class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">
+            Showing <span class="font-title text-title-md text-on-surface">6</span> of 48 registered products
+          </p>
+
+          <div class="flex items-center gap-2">
+            <label for="sort-select" class="font-label text-label-md text-on-surface-variant">Sort by:</label>
+            <select id="sort-select" class="rounded border border-outline-variant bg-surface text-on-surface font-label text-label-md py-2 pl-3 pr-8 hover:border-outline focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="relevance">Relevance</option>
+              <option value="phi-asc">Shortest PHI first</option>
+              <option value="name-asc">Product name (A–Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Responsive Product Cards Grid -->
+        <section aria-label="Product results" id="product-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Card 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-crops="Tomato,Grapes,Chilli" data-ai="Azoxystrobin" data-restricted="false" data-fav="true" class="product-card bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4 h-full hover:border-primary transition-colors duration-state-change">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Amistar Top</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Azoxystrobin 23% SC</p>
+                  <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">CIR-48291/2018</p>
+                </div>
+                <button type="button" aria-label="Remove from favourites" class="fav-heart p-1.5 rounded-full text-error hover:bg-surface-variant transition-colors">
+                  <span class="material-symbols-outlined text-headline-sm" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded bg-surface-variant text-on-surface font-label text-label-md">Tomato</span>
+                <span class="px-2.5 py-0.5 rounded bg-surface-variant text-on-surface font-label text-label-md">Grapes</span>
+                <span class="px-2.5 py-0.5 rounded bg-surface-variant text-on-surface font-label text-label-md">Chilli</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+                <span>PHI: 3 days</span>
+              </span>
+              <a href="#product-amistar" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:underline">
+                <span>View details</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-crops="Pomegranate,Cotton,Paddy" data-ai="Imidacloprid" data-restricted="false" data-fav="true" class="product-card bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4 h-full hover:border-primary transition-colors duration-state-change">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Confidor 200 SL</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Imidacloprid 17.8% SL</p>
+                  <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">CIR-34219/2001</p>
+                </div>
+                <button type="button" aria-label="Remove from favourites" class="fav-heart p-1.5 rounded-full text-error hover:bg-surface-variant transition-colors">
+                  <span class="material-symbols-outlined text-headline-sm" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded bg-surface-variant text-on-surface font-label text-label-md">Pomegranate</span>
+                <span class="px-2.5 py-0.5 rounded bg-surface-variant text-on-surface font-label text-label-md">Cotton</span>
+                <span class="px-2.5 py-0.5 rounded bg-surface-variant text-on-surface font-label text-label-md">Paddy</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+                <span>PHI: 7 days</span>
+              </span>
+              <a href="#product-confidor" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:underline">
+                <span>View details</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 3 (Restricted-use) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-crops="Grapes,Cotton,Paddy" data-ai="Chlorpyrifos" data-restricted="true" data-fav="false" class="product-card bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4 h-full hover:border-primary transition-colors duration-state-change">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Dursban 20% EC</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Chlorpyrifos 20% EC</p>
+                  <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">CIR-19402/94</p>
+                </div>
+                <button type="button" aria-label="Add to favourites" class="fav-heart p-1.5 rounded-full text-on-surface-variant hover:bg-surface-variant transition-colors">
+                  <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container border border-error font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">cancel</span>
+                  <span>Restricted-use</span>
+                </span>
+                <span class="px-2.5 py-0.5 rounded bg-surface-variant text-on-surface font-label text-label-md">Grapes</span>
+                <span class="px-2.5 py-0.5 rounded bg-surface-variant text-on-surface font-label text-label-md">Cotton</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md tabular-nums">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+                <span>PHI: 21 days</span>
+              </span>
+              <a href="#product-dursban" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:underline">
+                <span>View details</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-crops="Tomato,Grapes" data-ai="Mancozeb" data-restricted="false" data-fav="false" class="product-card bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4 h-full hover:border-primary transition-colors duration-state-change">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Dithane M-45</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Mancozeb 75% WP</p>
+                  <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">CIR-11204/88</p>
+                </div>
+                <button type="button" aria-label="Add to favourites" class="fav-heart p-1.5 rounded-full text-on-surface-variant hover:bg-surface-variant transition-colors">
+                  <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded bg-surface-variant text-on-surface font-label text-label-md">Tomato</span>
+                <span class="px-2.5 py-0.5 rounded bg-surface-variant text-on-surface font-label text-label-md">Grapes</span>
+                <span class="px-2.5 py-0.5 rounded bg-surface-variant text-on-surface font-label text-label-md">Potato</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+                <span>PHI: 7 days</span>
+              </span>
+              <a href="#product-dithane" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:underline">
+                <span>View details</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-crops="Soybean,Cotton,Chilli" data-ai="Emamectin" data-restricted="false" data-fav="false" class="product-card bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4 h-full hover:border-primary transition-colors duration-state-change">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Proclaim 5% SG</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Emamectin Benzoate 5% SG</p>
+                  <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">CIR-51088/2012</p>
+                </div>
+                <button type="button" aria-label="Add to favourites" class="fav-heart p-1.5 rounded-full text-on-surface-variant hover:bg-surface-variant transition-colors">
+                  <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded bg-surface-variant text-on-surface font-label text-label-md">Soybean</span>
+                <span class="px-2.5 py-0.5 rounded bg-surface-variant text-on-surface font-label text-label-md">Cotton</span>
+                <span class="px-2.5 py-0.5 rounded bg-surface-variant text-on-surface font-label text-label-md">Chilli</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md tabular-nums">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+                <span>PHI: 14 days</span>
+              </span>
+              <a href="#product-proclaim" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:underline">
+                <span>View details</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 6 (Restricted-use) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-crops="Cotton" data-ai="Monocrotophos" data-restricted="true" data-fav="false" class="product-card bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4 h-full hover:border-primary transition-colors duration-state-change">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Nuvacron 36% SL</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Monocrotophos 36% SL</p>
+                  <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">CIR-08114/89</p>
+                </div>
+                <button type="button" aria-label="Add to favourites" class="fav-heart p-1.5 rounded-full text-on-surface-variant hover:bg-surface-variant transition-colors">
+                  <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container border border-error font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">cancel</span>
+                  <span>Restricted-use</span>
+                </span>
+                <span class="px-2.5 py-0.5 rounded bg-surface-variant text-on-surface font-label text-label-md">Cotton</span>
+                <span class="px-2.5 py-0.5 rounded bg-surface-variant text-on-surface font-label text-label-md">Sugarcane</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-md tabular-nums">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+                <span>PHI: 30 days</span>
+              </span>
+              <a href="#product-nuvacron" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:underline">
+                <span>View details</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- Pagination at the Bottom -->
+        <nav aria-label="Pagination" class="flex items-center justify-between pt-4 border-t border-outline-variant">
+          <button type="button" disabled class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-outline-variant bg-surface-variant text-on-surface-variant cursor-not-allowed font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+            <span>Previous</span>
+          </button>
+
+          <div class="flex items-center gap-1 tabular-nums">
+            <button type="button" aria-current="page" class="w-9 h-9 rounded bg-primary text-on-primary font-label text-label-md">1</button>
+            <button type="button" class="w-9 h-9 rounded bg-surface border border-outline-variant text-on-surface hover:bg-surface-variant font-label text-label-md">2</button>
+            <button type="button" class="w-9 h-9 rounded bg-surface border border-outline-variant text-on-surface hover:bg-surface-variant font-label text-label-md">3</button>
+            <span class="px-2 font-body text-body-md text-on-surface-variant">...</span>
+            <button type="button" class="w-9 h-9 rounded bg-surface border border-outline-variant text-on-surface hover:bg-surface-variant font-label text-label-md">8</button>
+          </div>
+
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-variant font-label text-label-md">
+            <span>Next</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+          </button>
+        </nav>
+
+      </main>
+    </div>
+
+    <!-- Shared Footer -->
+    <footer class="bg-surface border-t border-outline-variant mt-auto">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-6">
+          <span class="font-label text-label-md text-on-surface">AgriSafe</span>
+          <nav aria-label="Footer" class="flex items-center gap-5">
+            <a href="#privacy" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Privacy</a>
+            <a href="#terms" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Terms</a>
+            <a href="#support" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Support</a>
+          </nav>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+          The product label and local law override anything shown on this website.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var searchInput = document.getElementById('library-search');
+      var restrictedToggle = document.getElementById('restricted-toggle');
+      var cropSelect = document.getElementById('filter-crop');
+      var aiSelect = document.getElementById('filter-ai');
+      var favBtn = document.getElementById('fav-filter-btn');
+      var resetBtn = document.getElementById('reset-filters');
+      var cards = document.querySelectorAll('.product-card');
+      var resultCount = document.getElementById('result-count');
+      var favOnly = false;
+
+      function applyFilters() {
+        var q = (searchInput ? searchInput.value : '').toLowerCase().trim();
+        var restrictedOnly = restrictedToggle ? restrictedToggle.checked : false;
+        var crop = cropSelect ? cropSelect.value : 'all';
+        var ai = aiSelect ? aiSelect.value : 'all';
+        var visible = 0;
+
+        cards.forEach(function (card) {
+          var text = card.textContent.toLowerCase();
+          var isRestricted = card.getAttribute('data-restricted') === 'true';
+          var isFav = card.getAttribute('data-fav') === 'true';
+          var crops = card.getAttribute('data-crops') || '';
+          var cardAi = card.getAttribute('data-ai') || '';
+
+          var ok = true;
+          if (q && text.indexOf(q) === -1) ok = false;
+          if (restrictedOnly && !isRestricted) ok = false;
+          if (favOnly && !isFav) ok = false;
+          if (crop !== 'all' && crops.indexOf(crop) === -1) ok = false;
+          if (ai !== 'all' && cardAi !== ai) ok = false;
+
+          if (ok) {
+            card.classList.remove('hidden');
+            visible++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        if (resultCount) {
+          resultCount.innerHTML = 'Showing <span class="font-title text-title-md text-on-surface">' + visible + '</span> of 48 registered products';
+        }
+      }
+
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+      if (restrictedToggle) restrictedToggle.addEventListener('change', applyFilters);
+      if (cropSelect) cropSelect.addEventListener('change', applyFilters);
+      if (aiSelect) aiSelect.addEventListener('change', applyFilters);
+
+      if (favBtn) {
+        favBtn.addEventListener('click', function () {
+          favOnly = !favOnly;
+          favBtn.setAttribute('aria-pressed', String(favOnly));
+          favBtn.classList.toggle('border-primary', favOnly);
+          favBtn.classList.toggle('bg-primary-container', favOnly);
+          applyFilters();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          if (searchInput) searchInput.value = '';
+          if (restrictedToggle) restrictedToggle.checked = false;
+          if (cropSelect) cropSelect.value = 'all';
+          if (aiSelect) aiSelect.value = 'all';
+          favOnly = false;
+          if (favBtn) {
+            favBtn.setAttribute('aria-pressed', 'false');
+            favBtn.classList.remove('border-primary', 'bg-primary-container');
+          }
+          applyFilters();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

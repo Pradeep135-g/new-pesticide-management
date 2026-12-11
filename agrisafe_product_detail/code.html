@@ -1,0 +1,462 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dursban 20% EC — AgriSafe Library</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B5E20',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F5E9',
+        'on-primary-container': '#0C5216',
+        'secondary': '#4CAF50',
+        'on-secondary': '#002203',
+        'secondary-container': '#C8FFC0',
+        'on-secondary-container': '#003909',
+        'success': '#1B5E20',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#0C5216',
+        'warning': '#F9A825',
+        'on-warning': '#191D17',
+        'warning-container': '#FFF8E1',
+        'on-warning-container': '#4A2C00',
+        'error': '#C62828',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEBEE',
+        'on-error-container': '#690005',
+        'background': '#F7F8F4',
+        'on-background': '#191D17',
+        'surface': '#FFFFFF',
+        'on-surface': '#191D17',
+        'surface-variant': '#EFF2E9',
+        'on-surface-variant': '#444841',
+        'outline': '#747871',
+        'outline-variant': '#DCE5D6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Logged-In Top Navigation Bar (Library Active) -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+
+        <div class="flex items-center gap-gutter-xl">
+          <a href="#dashboard" class="flex items-center gap-2.5 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">eco</span>
+            </span>
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">AgriSafe</span>
+          </a>
+
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
+            <a href="#dashboard" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Dashboard</span>
+            </a>
+            <a href="#library" aria-current="page" class="px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Library</span>
+            </a>
+            <a href="#spray-planner" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Spray Planner</span>
+            </a>
+            <a href="#records" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Records</span>
+            </a>
+            <a href="#reports" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Reports</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm lg:gap-gutter-md">
+          <div>
+            <label for="nav-farm-selector" class="sr-only">Select Farm</label>
+            <select id="nav-farm-selector" aria-label="Select farm in navbar" class="rounded border border-outline-variant bg-background text-on-surface font-label text-label-md py-2 pl-3 pr-8 hover:border-outline focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change">
+              <option value="sahyadri">Sahyadri Orchards · Nashik</option>
+              <option value="godavari">Godavari Vineyards · Dindori</option>
+              <option value="all">All Farms (2)</option>
+            </select>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface-variant hover:bg-surface-variant hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute top-1 right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-error text-on-error tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">3</span>
+            </span>
+          </button>
+
+          <button type="button" class="flex items-center gap-2 p-1 pr-2 rounded-full hover:bg-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary font-label text-label-md">PK</span>
+            <span class="hidden lg:flex flex-col items-start text-left">
+              <span class="font-label text-label-md text-on-surface">Pradeep Kulkarni</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Farm Owner</span>
+            </span>
+            <span class="material-symbols-outlined text-on-surface-variant text-title-lg" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-lg lg:py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Breadcrumb: Library > Product name -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-label text-label-md">
+        <a href="#library" class="text-primary hover:underline">Library</a>
+        <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">chevron_right</span>
+        <span class="text-on-surface-variant" aria-current="page">Dursban 20% EC</span>
+      </nav>
+
+      <!-- Two-Column Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Main Column (8 cols) -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+          <!-- Product Header + Restricted-Use Safety Banner -->
+          <section class="bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-5">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex flex-wrap items-center gap-3">
+                  <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Dursban 20% EC</h1>
+                  <span class="font-mono text-mono-sm px-2.5 py-0.5 rounded bg-surface-variant text-on-surface-variant" data-design-text-token="mono-sm">CIR-19402/94</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+                  Last updated: 18 Nov 2026 · CIBRC Label Verification
+                </p>
+              </div>
+
+              <button type="button" id="fav-toggle-btn" aria-label="Save product to favourites" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-outline-variant bg-surface hover:bg-surface-variant text-on-surface-variant transition-colors duration-state-change">
+                <span id="fav-heart-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+                <span class="font-label text-label-md">Save</span>
+              </button>
+            </div>
+
+            <!-- Safety Banner for Restricted-Use -->
+            <div role="alert" class="p-4 rounded-md bg-error-container border border-error text-on-error-container flex items-start gap-3">
+              <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">cancel</span>
+              <div class="flex flex-col gap-1">
+                <span class="font-title text-title-md" data-design-text-token="title-md">Restricted-use product</span>
+                <p class="font-body text-body-md text-pretty" data-design-text-token="body-md">
+                  Requires licensed applicator supervision or documented advisor approval. Prohibited on unapproved vegetable crops and residential areas.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Active Ingredient & Mode of Action -->
+          <section class="bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-4">
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Active ingredient &amp; mode of action</h2>
+            <dl class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-outline-variant">
+              <div class="flex flex-col gap-1">
+                <dt class="font-label text-label-md text-on-surface-variant">Active ingredient</dt>
+                <dd class="font-title text-title-md text-on-surface">Chlorpyrifos 20% w/w EC</dd>
+              </div>
+              <div class="flex flex-col gap-1">
+                <dt class="font-label text-label-md text-on-surface-variant">Mode of action</dt>
+                <dd class="font-title text-title-md text-on-surface">IRAC Group 1B (Organophosphate)</dd>
+              </div>
+              <div class="flex flex-col gap-1">
+                <dt class="font-label text-label-md text-on-surface-variant">Toxicity &amp; label triangle</dt>
+                <dd class="font-title text-title-md text-on-warning-container">Class II · Moderately Hazardous</dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- Crops & Pests Table -->
+          <section class="bg-surface border border-outline-variant rounded-md shadow-sm overflow-hidden">
+            <div class="p-6 border-b border-outline-variant">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Approved crops &amp; target pests</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">CIBRC label claims for foliar and soil application</p>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-variant border-b border-outline-variant">
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Crop</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Target pests</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Stage</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Label status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <tr class="hover:bg-surface-variant transition-colors">
+                    <td class="px-4 py-3.5 font-title text-title-md text-on-surface">Table Grapes</td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-on-surface">Mealybug, Thrips</td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Vegetative / Pre-bloom</td>
+                    <td class="px-4 py-3.5">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container border border-outline-variant">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                        <span class="font-label text-label-md">OK</span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-variant transition-colors">
+                    <td class="px-4 py-3.5 font-title text-title-md text-on-surface">Cotton</td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-on-surface">Aphids, Bollworm, Whitefly</td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Boll formation</td>
+                    <td class="px-4 py-3.5">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container border border-outline-variant">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                        <span class="font-label text-label-md">OK</span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-variant transition-colors">
+                    <td class="px-4 py-3.5 font-title text-title-md text-on-surface">Paddy</td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-on-surface">Stem Borer, Leaf Folder, Gall Midge</td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Tillering</td>
+                    <td class="px-4 py-3.5">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container border border-outline-variant">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                        <span class="font-label text-label-md">OK</span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-variant transition-colors">
+                    <td class="px-4 py-3.5 font-title text-title-md text-on-surface">Chilli / Vegetables</td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">Not approved on label</td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">—</td>
+                    <td class="px-4 py-3.5">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container border border-error">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">cancel</span>
+                        <span class="font-label text-label-md">Blocked</span>
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Rate Ranges Table -->
+          <section class="bg-surface border border-outline-variant rounded-md shadow-sm overflow-hidden">
+            <div class="p-6 border-b border-outline-variant">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Approved dosage rate ranges</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Do not exceed maximum label concentration per litre or hectare</p>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-variant border-b border-outline-variant">
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Crop</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Tank mix rate</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Formulation / ha</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Water volume</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant tabular-nums">
+                  <tr class="hover:bg-surface-variant transition-colors">
+                    <td class="px-4 py-3.5 font-title text-title-md text-on-surface">Table Grapes</td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-on-surface">1.5 – 2.0 ml/L</td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-on-surface">1.0 – 1.5 L/ha</td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">500 – 750 L/ha</td>
+                  </tr>
+                  <tr class="hover:bg-surface-variant transition-colors">
+                    <td class="px-4 py-3.5 font-title text-title-md text-on-surface">Cotton</td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-on-surface">2.0 – 2.5 ml/L</td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-on-surface">1.25 – 2.0 L/ha</td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">500 – 800 L/ha</td>
+                  </tr>
+                  <tr class="hover:bg-surface-variant transition-colors">
+                    <td class="px-4 py-3.5 font-title text-title-md text-on-surface">Paddy</td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-on-surface">2.0 ml/L</td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-on-surface">1.0 – 1.25 L/ha</td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant">500 L/ha</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Max Applications & Protective Equipment (PPE) -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-stretch">
+            <section class="md:col-span-5 bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-3">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Max applications per season</h2>
+              <div class="flex items-baseline gap-2">
+                <span class="font-display text-display-lg text-on-surface tabular-nums">2</span>
+                <span class="font-body text-body-md text-on-surface-variant">applications / crop cycle</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums">
+                Maintain a minimum 14-day interval between consecutive sprays to prevent resistance.
+              </p>
+            </section>
+
+            <section class="md:col-span-7 bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-4">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Required protective equipment (PPE)</h2>
+              <div class="grid grid-cols-5 gap-2 text-center">
+                <div class="flex flex-col items-center gap-1.5 p-2 rounded bg-background border border-outline-variant">
+                  <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">pan_tool</span>
+                  <span class="font-label text-label-sm text-on-surface">Nitrile gloves</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 p-2 rounded bg-background border border-outline-variant">
+                  <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">masks</span>
+                  <span class="font-label text-label-sm text-on-surface">Respirator</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 p-2 rounded bg-background border border-outline-variant">
+                  <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">visibility</span>
+                  <span class="font-label text-label-sm text-on-surface">Goggles</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 p-2 rounded bg-background border border-outline-variant">
+                  <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">checkroom</span>
+                  <span class="font-label text-label-sm text-on-surface">Coverall</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 p-2 rounded bg-background border border-outline-variant">
+                  <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">hiking</span>
+                  <span class="font-label text-label-sm text-on-surface">Rubber boots</span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+        </div>
+
+        <!-- Right Sticky Sidebar (4 cols) -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-gutter-lg">
+
+          <!-- Two Large Stat Tiles -->
+          <div class="grid grid-cols-2 lg:grid-cols-1 gap-gutter-md">
+            <article class="bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-title text-title-md text-on-surface-variant">Pre-harvest interval (PHI)</span>
+                <span class="material-symbols-outlined text-warning text-headline-md" aria-hidden="true">schedule</span>
+              </div>
+              <p class="font-display text-display-lg text-on-surface tabular-nums">21 days</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Minimum wait before harvest on Table Grapes</p>
+            </article>
+
+            <article class="bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-title text-title-md text-on-surface-variant">Re-entry interval (REI)</span>
+                <span class="material-symbols-outlined text-error text-headline-md" aria-hidden="true">engineering</span>
+              </div>
+              <p class="font-display text-display-lg text-on-surface tabular-nums">48 hours</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Keep workers out without full PPE</p>
+            </article>
+          </div>
+
+          <!-- Actions Card -->
+          <article class="bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-3">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-primary text-on-primary hover:bg-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_circle</span>
+              <span>Plan a spray with this product</span>
+            </button>
+
+            <a href="#official-label" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface border border-outline text-on-surface hover:bg-surface-variant font-label text-label-lg transition-colors duration-state-change">
+              <span>View official label</span>
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">open_in_new</span>
+            </a>
+
+            <p class="pt-2 border-t border-outline-variant font-body text-body-sm text-on-surface-variant text-center text-pretty">
+              The official label is the legal authority.
+            </p>
+          </article>
+
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-surface border-t border-outline-variant mt-auto">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-6">
+          <span class="font-label text-label-md text-on-surface">AgriSafe</span>
+          <nav aria-label="Footer" class="flex items-center gap-5">
+            <a href="#privacy" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Privacy</a>
+            <a href="#terms" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Terms</a>
+            <a href="#support" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Support</a>
+          </nav>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+          The product label and local law override anything shown on this website.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var favBtn = document.getElementById('fav-toggle-btn');
+      var favIcon = document.getElementById('fav-heart-icon');
+      if (favBtn && favIcon) {
+        favBtn.addEventListener('click', function () {
+          var isSaved = favBtn.classList.toggle('text-error');
+          favIcon.style.fontVariationSettings = isSaved ? "'FILL' 1" : "'FILL' 0";
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,506 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing — AgriSafe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B5E20',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F5E9',
+        'on-primary-container': '#0C5216',
+        'secondary': '#4CAF50',
+        'on-secondary': '#002203',
+        'secondary-container': '#C8FFC0',
+        'on-secondary-container': '#003909',
+        'success': '#1B5E20',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#0C5216',
+        'warning': '#F9A825',
+        'on-warning': '#191D17',
+        'warning-container': '#FFF8E1',
+        'on-warning-container': '#4A2C00',
+        'error': '#C62828',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEBEE',
+        'on-error-container': '#690005',
+        'background': '#F7F8F4',
+        'on-background': '#191D17',
+        'surface': '#FFFFFF',
+        'on-surface': '#191D17',
+        'surface-variant': '#EFF2E9',
+        'on-surface-variant': '#444841',
+        'outline': '#747871',
+        'outline-variant': '#DCE5D6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Public Top Navbar (Pricing Active) -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+
+        <div class="flex items-center gap-gutter-xl">
+          <a href="#landing" class="flex items-center gap-2.5 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">eco</span>
+            </span>
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">AgriSafe</span>
+          </a>
+
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
+            <a href="#features" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">Features</a>
+            <a href="#pricing" aria-current="page" class="px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change">Pricing</a>
+            <a href="#how-it-works" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">How it works</a>
+            <a href="#contact" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">Contact</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm lg:gap-gutter-md">
+          <div>
+            <label for="lang-select" class="sr-only">Language</label>
+            <select id="lang-select" aria-label="Select language" class="rounded border border-outline-variant bg-background text-on-surface font-label text-label-md py-2 pl-3 pr-8 hover:border-outline focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+              <option value="mr">मराठी (Marathi)</option>
+              <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            </select>
+          </div>
+
+          <a href="#login" class="px-3 py-2 rounded text-on-surface hover:bg-surface-variant font-label text-label-lg transition-colors">Login</a>
+
+          <a href="#register" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            Get started free
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-section flex flex-col gap-section">
+
+      <!-- Headline + Billing Toggle -->
+      <section class="flex flex-col items-center text-center gap-gutter-md max-w-3xl mx-auto">
+        <h1 class="font-display text-display-lg text-on-background text-balance" data-design-text-token="display-lg">
+          Safety information is always free.
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+          CIBRC label limits, PHI countdowns, and dose calculations are free for everyone. Upgrade when you need unlimited fields, audit exports, or multi-farm oversight.
+        </p>
+
+        <!-- Monthly / 6 Months / 12 Months Billing Toggle -->
+        <div role="group" aria-label="Billing period" class="inline-flex items-center gap-1 bg-surface border border-outline-variant rounded-md p-1.5 shadow-sm mt-2">
+          <button type="button" data-billing="1m" class="billing-btn px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md transition-colors">Monthly</button>
+          <button type="button" data-billing="6m" class="billing-btn px-4 py-2 rounded text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">
+            6 months <span class="ml-1 px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Save 16%</span>
+          </button>
+          <button type="button" data-billing="12m" class="billing-btn px-4 py-2 rounded text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">
+            12 months <span class="ml-1 px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Save 30%</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Four Pricing Cards Side by Side -->
+      <section aria-label="Pricing plans" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+
+        <!-- Card 1: Free -->
+        <article class="bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-6 h-full">
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-headline-sm text-on-surface">Free</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">For individual farmers getting started</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-display text-display-lg text-on-surface tabular-nums">₹0</span>
+              <span class="font-body text-body-md text-on-surface-variant">/ forever</span>
+            </div>
+            <ul class="flex flex-col gap-2.5 pt-3 border-t border-outline-variant">
+              <li class="flex items-start gap-2 font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                <span>1 farm, up to 3 fields</span>
+              </li>
+              <li class="flex items-start gap-2 font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                <span>Full product &amp; label library</span>
+              </li>
+              <li class="flex items-start gap-2 font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                <span>Tank-mix dose calculator</span>
+              </li>
+              <li class="flex items-start gap-2 font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                <span>Up to 30 spray records</span>
+              </li>
+            </ul>
+          </div>
+          <a href="#register" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded bg-surface border border-outline text-on-surface hover:bg-surface-variant font-label text-label-lg transition-colors">
+            Start free
+          </a>
+        </article>
+
+        <!-- Card 2: Pro (Highlighted "Best value") -->
+        <article class="bg-surface border-2 border-primary rounded-md p-6 shadow-sm flex flex-col justify-between gap-6 h-full">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-headline text-headline-sm text-on-surface">Pro</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Best value</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">For commercial farms &amp; licensed applicators</p>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-1.5">
+                <span id="pro-price" class="font-display text-display-lg text-on-surface tabular-nums">₹299</span>
+                <span id="pro-period" class="font-body text-body-md text-on-surface-variant">/ month</span>
+              </div>
+              <span id="pro-sub" class="font-body text-body-sm text-primary tabular-nums">₹1,499 for 6m (save 16%) · ₹2,499 for 12m (save 30%)</span>
+            </div>
+            <ul class="flex flex-col gap-2.5 pt-3 border-t border-outline-variant">
+              <li class="flex items-start gap-2 font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                <span>Unlimited farms, fields &amp; records</span>
+              </li>
+              <li class="flex items-start gap-2 font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                <span>PHI, weather &amp; license alerts</span>
+              </li>
+              <li class="flex items-start gap-2 font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                <span>Audit-ready PDF &amp; CSV reports</span>
+              </li>
+              <li class="flex items-start gap-2 font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                <span>Offline field logging mode</span>
+              </li>
+            </ul>
+          </div>
+          <a href="#payment" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-on-primary-container font-label text-label-lg transition-colors">
+            Choose Pro
+          </a>
+        </article>
+
+        <!-- Card 3: Advisor -->
+        <article class="bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-6 h-full">
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-headline-sm text-on-surface">Advisor</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">For agricultural advisors &amp; consultants</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span id="adv-price" class="font-display text-display-lg text-on-surface tabular-nums">₹999</span>
+              <span id="adv-period" class="font-body text-body-md text-on-surface-variant">/ month</span>
+            </div>
+            <ul class="flex flex-col gap-2.5 pt-3 border-t border-outline-variant">
+              <li class="flex items-start gap-2 font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                <span>Many client farms in one view</span>
+              </li>
+              <li class="flex items-start gap-2 font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                <span>Team &amp; applicator accounts</span>
+              </li>
+              <li class="flex items-start gap-2 font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                <span>Branded compliance reports</span>
+              </li>
+              <li class="flex items-start gap-2 font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                <span>Live auditor share links</span>
+              </li>
+            </ul>
+          </div>
+          <a href="#payment" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded bg-surface border border-outline text-on-surface hover:bg-surface-variant font-label text-label-lg transition-colors">
+            Choose Advisor
+          </a>
+        </article>
+
+        <!-- Card 4: Business / FPO -->
+        <article class="bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-6 h-full">
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-headline-sm text-on-surface">Business</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">For FPOs, cooperatives &amp; export packhouses</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-headline text-headline-lg text-on-surface">Custom</span>
+              <span class="font-body text-body-md text-on-surface-variant">/ annual</span>
+            </div>
+            <ul class="flex flex-col gap-2.5 pt-3 border-t border-outline-variant">
+              <li class="flex items-start gap-2 font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                <span>100+ member grower farms</span>
+              </li>
+              <li class="flex items-start gap-2 font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                <span>IndGAP &amp; GlobalGAP audit packs</span>
+              </li>
+              <li class="flex items-start gap-2 font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                <span>Dedicated onboarding &amp; API</span>
+              </li>
+              <li class="flex items-start gap-2 font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                <span>Priority phone &amp; field support</span>
+              </li>
+            </ul>
+          </div>
+          <a href="#contact" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded bg-surface border border-outline text-on-surface hover:bg-surface-variant font-label text-label-lg transition-colors">
+            Contact sales
+          </a>
+        </article>
+
+      </section>
+
+      <!-- Feature Comparison Table -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-lg text-on-background">Compare plan features</h2>
+
+        <div class="bg-surface border border-outline-variant rounded-md shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-variant border-b border-outline-variant">
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant">Feature</th>
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant">Free</th>
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-primary">Pro</th>
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant">Advisor</th>
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant">Business</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant tabular-nums">
+              <tr class="hover:bg-surface-variant">
+                <td class="px-4 py-3 font-title text-title-md text-on-surface">Farms &amp; fields</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface">1 farm, 3 fields</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface">Unlimited</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface">Many client farms</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface">100+ grower farms</td>
+              </tr>
+              <tr class="hover:bg-surface-variant">
+                <td class="px-4 py-3 font-title text-title-md text-on-surface">Product &amp; label library + calculator</td>
+                <td class="px-4 py-3 font-body text-body-md text-primary">Included</td>
+                <td class="px-4 py-3 font-body text-body-md text-primary">Included</td>
+                <td class="px-4 py-3 font-body text-body-md text-primary">Included</td>
+                <td class="px-4 py-3 font-body text-body-md text-primary">Included</td>
+              </tr>
+              <tr class="hover:bg-surface-variant">
+                <td class="px-4 py-3 font-title text-title-md text-on-surface">Spray records</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface">30 records</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface">Unlimited</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface">Unlimited</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface">Unlimited</td>
+              </tr>
+              <tr class="hover:bg-surface-variant">
+                <td class="px-4 py-3 font-title text-title-md text-on-surface">PHI, weather &amp; license alerts</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface-variant">Basic</td>
+                <td class="px-4 py-3 font-body text-body-md text-primary">Full SMS/Push/Email</td>
+                <td class="px-4 py-3 font-body text-body-md text-primary">Full + Team</td>
+                <td class="px-4 py-3 font-body text-body-md text-primary">Full + Custom</td>
+              </tr>
+              <tr class="hover:bg-surface-variant">
+                <td class="px-4 py-3 font-title text-title-md text-on-surface">PDF / CSV &amp; branded reports</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface-variant">—</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface">PDF &amp; CSV</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface">Branded + Share link</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface">Bulk GAP packs</td>
+              </tr>
+              <tr class="hover:bg-surface-variant">
+                <td class="px-4 py-3 font-title text-title-md text-on-surface">Offline mode &amp; team accounts</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface-variant">—</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface">Offline mode</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface">Offline + Team</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface">Offline + Unlimited team</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FAQ Accordion -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-lg text-on-background">Billing &amp; plan FAQs</h2>
+
+        <div class="bg-surface border border-outline-variant rounded-md divide-y divide-outline-variant">
+          <details class="group p-6" open>
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-lg text-on-surface">
+              <span>What happens if I stay on the Free plan?</span>
+              <span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="pt-3 font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+              You keep full access to the CIBRC product and label library, tank-mix dose calculator, and up to 30 spray records across 1 farm and 3 fields at ₹0 forever.
+            </p>
+          </details>
+
+          <details class="group p-6">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-lg text-on-surface">
+              <span>Can I switch between Monthly, 6-month, and 12-month billing?</span>
+              <span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="pt-3 font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+              Yes. You can switch your billing cycle or cancel anytime directly from your Profile &amp; Settings page without contacting support.
+            </p>
+          </details>
+
+          <details class="group p-6">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-lg text-on-surface">
+              <span>Which payment methods are accepted in India?</span>
+              <span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="pt-3 font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+              We accept UPI (Google Pay, PhonePe, Paytm, BHIM) as well as RuPay, Visa, and Mastercard debit and credit cards.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Payment & Checkout Bar -->
+      <section id="payment" class="bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-2">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="font-title text-title-lg text-on-surface">Ready to upgrade?</span>
+            <span class="font-body text-body-sm text-on-surface-variant">· Cancel anytime from your Profile</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="font-label text-label-md text-on-surface-variant">Accepted payment methods:</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-variant text-on-surface font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">qr_code_2</span>
+              <span>UPI</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-variant text-on-surface font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">credit_card</span>
+              <span>Debit &amp; Credit Cards</span>
+            </span>
+          </div>
+        </div>
+
+        <button type="button" class="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary hover:bg-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+          <span>Continue to payment</span>
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer id="contact" class="bg-surface border-t border-outline-variant mt-auto">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-6">
+          <span class="font-label text-label-md text-on-surface">AgriSafe</span>
+          <nav aria-label="Footer" class="flex items-center gap-5">
+            <a href="#privacy" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Privacy</a>
+            <a href="#terms" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Terms</a>
+            <a href="#support" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Support</a>
+          </nav>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+          The product label and local law override anything shown on this website.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.billing-btn');
+      var proPrice = document.getElementById('pro-price');
+      var proPeriod = document.getElementById('pro-period');
+      var advPrice = document.getElementById('adv-price');
+      var advPeriod = document.getElementById('adv-period');
+
+      var prices = {
+        '1m': { pro: '₹299', proP: '/ month', adv: '₹999', advP: '/ month' },
+        '6m': { pro: '₹1,499', proP: '/ 6 months', adv: '₹4,999', advP: '/ 6 months' },
+        '12m': { pro: '₹2,499', proP: '/ 12 months', adv: '₹8,399', advP: '/ 12 months' }
+      };
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (b) {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('text-on-surface-variant');
+
+          var key = btn.getAttribute('data-billing');
+          var p = prices[key];
+          if (p && proPrice && proPeriod && advPrice && advPeriod) {
+            proPrice.textContent = p.pro;
+            proPeriod.textContent = p.proP;
+            advPrice.textContent = p.adv;
+            advPeriod.textContent = p.advP;
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

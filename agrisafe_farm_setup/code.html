@@ -1,0 +1,396 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farm Setup — AgriSafe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B5E20',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F5E9',
+        'on-primary-container': '#0C5216',
+        'secondary': '#4CAF50',
+        'on-secondary': '#002203',
+        'secondary-container': '#C8FFC0',
+        'on-secondary-container': '#003909',
+        'success': '#1B5E20',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#0C5216',
+        'warning': '#F9A825',
+        'on-warning': '#191D17',
+        'warning-container': '#FFF8E1',
+        'on-warning-container': '#4A2C00',
+        'error': '#C62828',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEBEE',
+        'on-error-container': '#690005',
+        'background': '#F7F8F4',
+        'on-background': '#191D17',
+        'surface': '#FFFFFF',
+        'on-surface': '#191D17',
+        'surface-variant': '#EFF2E9',
+        'on-surface-variant': '#444841',
+        'outline': '#747871',
+        'outline-variant': '#DCE5D6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Onboarding Header -->
+    <header class="bg-surface border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#landing" class="flex items-center gap-2.5 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">eco</span>
+          </span>
+          <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">AgriSafe</span>
+        </a>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Sahyadri Orchards · Setup</span>
+      </div>
+    </header>
+
+    <!-- Main Centered Wizard -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Top Stepper: Account (done), Farm and fields (active), Finish -->
+      <nav aria-label="Setup progress" class="max-w-2xl mx-auto w-full">
+        <ol class="flex items-center justify-between gap-2">
+          <!-- Step 1: Account (Done) -->
+          <li class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-container text-primary border border-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+            </span>
+            <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Account</span>
+          </li>
+
+          <li class="flex-1 h-px bg-primary" aria-hidden="true"></li>
+
+          <!-- Step 2: Farm and fields (Active) -->
+          <li class="flex items-center gap-2.5" aria-current="step">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">2</span>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Farm and fields</span>
+          </li>
+
+          <li class="flex-1 h-px bg-outline-variant" aria-hidden="true"></li>
+
+          <!-- Step 3: Finish -->
+          <li class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-md tabular-nums">3</span>
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Finish</span>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- Wizard Title & Free Plan Banner -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-on-background text-balance" data-design-text-token="headline-lg">
+            Add your farm fields
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Enter your active plots so AgriSafe can calculate dosage and Pre-Harvest Intervals accurately.
+          </p>
+        </div>
+
+        <!-- Free Plan Banner -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-md bg-primary-container border border-outline-variant text-on-primary-container shrink-0">
+          <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">info</span>
+          <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">Free plan: 1 farm, 3 fields.</span>
+        </div>
+      </div>
+
+      <!-- Two-Column Wizard Body -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Left Column: Field Details Form -->
+        <div class="lg:col-span-5 bg-surface border border-outline-variant rounded-md shadow-sm p-6 flex flex-col justify-between gap-6">
+          <form id="fields-form" class="flex flex-col gap-5">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Field 1</h2>
+              <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">1 of 3 fields</span>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="field-name-1" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Field name</label>
+              <input id="field-name-1" type="text" value="Plot A-01 (North Block)" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+
+            <!-- Area with Acres / Hectares Toggle -->
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="field-area-1" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Area</label>
+                <div role="group" aria-label="Area unit" class="inline-flex rounded border border-outline-variant bg-surface-variant p-0.5">
+                  <button type="button" data-unit="acres" class="unit-btn px-2.5 py-1 rounded-sm text-on-surface-variant font-label text-label-md transition-colors">Acres</button>
+                  <button type="button" data-unit="hectares" class="unit-btn px-2.5 py-1 rounded-sm bg-surface text-on-surface shadow-sm font-label text-label-md transition-colors">Hectares</button>
+                </div>
+              </div>
+              <div class="relative">
+                <input id="field-area-1" type="number" step="0.1" value="3.2" class="w-full rounded border border-outline-variant bg-surface pl-3.5 pr-16 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                <span id="unit-suffix-1" class="absolute inset-y-0 right-3.5 flex items-center font-label text-label-md text-on-surface-variant">ha</span>
+              </div>
+            </div>
+
+            <!-- Crop Dropdown -->
+            <div class="flex flex-col gap-1.5">
+              <label for="field-crop-1" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Crop</label>
+              <select id="field-crop-1" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option selected>Table Grapes</option>
+                <option>Pomegranate</option>
+                <option>Tomato</option>
+                <option>Paddy</option>
+                <option>Cotton</option>
+                <option>Soybean</option>
+                <option>Chilli</option>
+              </select>
+            </div>
+
+            <!-- Sowing Date -->
+            <div class="flex flex-col gap-1.5">
+              <label for="field-date-1" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Sowing / pruning date</label>
+              <input id="field-date-1" type="date" value="2026-10-15" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+
+            <!-- Second Field (Hidden until "Add another field" clicked) -->
+            <div id="field-2-container" class="hidden pt-4 border-t border-outline-variant flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-title text-title-md text-on-surface">Field 2</h3>
+                <span class="font-label text-label-md text-on-surface-variant tabular-nums">2 of 3 fields</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="field-name-2" class="font-label text-label-md text-on-surface">Field name</label>
+                <input id="field-name-2" type="text" placeholder="e.g. Plot A-02 (East Terrace)" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="flex flex-col gap-1">
+                  <label for="field-area-2" class="font-label text-label-md text-on-surface">Area (ha)</label>
+                  <input id="field-area-2" type="number" step="0.1" placeholder="2.5" class="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="field-crop-2" class="font-label text-label-md text-on-surface">Crop</label>
+                  <select id="field-crop-2" class="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option>Pomegranate</option>
+                    <option>Tomato</option>
+                    <option>Table Grapes</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <button type="button" id="add-field-btn" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg">Add another field</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Column: Interactive Map Card (Optional) -->
+        <div class="lg:col-span-7 bg-surface border border-outline-variant rounded-md shadow-sm p-6 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Field boundary map</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Optional</span>
+            </div>
+
+            <!-- Satellite Toggle -->
+            <div role="group" aria-label="Map layer" class="inline-flex rounded border border-outline-variant bg-surface-variant p-0.5">
+              <button type="button" id="layer-map" class="px-3 py-1 rounded-sm text-on-surface-variant font-label text-label-md transition-colors">Map</button>
+              <button type="button" id="layer-sat" class="px-3 py-1 rounded-sm bg-surface text-on-surface shadow-sm font-label text-label-md transition-colors">Satellite</button>
+            </div>
+          </div>
+
+          <!-- Map Tools Toolbar -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="draw-boundary-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-primary-container text-on-primary-container border border-primary font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">polyline</span>
+                <span data-design-text-token="label-md">Draw boundary</span>
+              </button>
+
+              <button type="button" id="locate-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-surface border border-outline-variant text-on-surface hover:bg-surface-variant font-label text-label-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">my_location</span>
+                <span data-design-text-token="label-md">Use my location</span>
+              </button>
+            </div>
+
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Measured: 3.2 ha · Nashik, MH</span>
+          </div>
+
+          <!-- Interactive Map Canvas with Satellite Imagery & SVG Boundary -->
+          <div class="relative rounded-md overflow-hidden border border-outline-variant bg-surface-variant min-h-80 flex-1">
+            <img id="map-img" src="https://lh3.googleusercontent.com/aida/ALJJyrD1BvvUOHJUDjyLK4SPg4Yip0PSogJlr3J6z0NqQncxq2gPJOTaJSuFfzaV1ABXkBWQ1UWxVSCoksoAiv-OZdKzL4W1qhhlAvWSQUYfIClGWuNcjuSCPREH6IiaTz896AY6DCcaamPOgiDelsqoFdrRaTcKmdHl7dBWldmvK7Th3zlgCwdgYhbLzzmqWGhnmPqIN7WCDy6kaaThRxwgKvaLAucMFEQRx09F91adtrg3F82zthJqQGb-M6g92Q" alt="Satellite map view of agricultural field plots" class="w-full h-96 object-cover">
+            <!-- SVG Field Boundary Overlay -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="155,95 435,80 475,285 180,310" fill="rgba(76, 175, 80, 0.25)" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="6 4"></polygon>
+              <circle cx="155" cy="95" r="6" fill="#1B5E20" stroke="#FFFFFF" stroke-width="2"></circle>
+              <circle cx="435" cy="80" r="6" fill="#1B5E20" stroke="#FFFFFF" stroke-width="2"></circle>
+              <circle cx="475" cy="285" r="6" fill="#1B5E20" stroke="#FFFFFF" stroke-width="2"></circle>
+              <circle cx="180" cy="310" r="6" fill="#1B5E20" stroke="#FFFFFF" stroke-width="2"></circle>
+            </svg>
+
+            <!-- Map Label Pill -->
+            <div class="absolute bottom-3 left-3 bg-surface border border-outline-variant rounded px-3 py-1.5 shadow-sm flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+              <span class="font-label text-label-md text-on-surface tabular-nums">Plot A-01 · 3.2 ha</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Bottom Wizard Actions -->
+      <div class="flex flex-col sm:flex-row items-center justify-end gap-gutter-md pt-2">
+        <a href="#dashboard" class="px-4 py-2.5 rounded font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-colors duration-state-change" data-design-text-token="label-lg">
+          Skip map
+        </a>
+
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Save and go to Dashboard</span>
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-surface border-t border-outline-variant mt-auto">
+      <div class="max-w-6xl mx-auto px-gutter-md lg:px-page-margin py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-6">
+          <span class="font-label text-label-md text-on-surface">AgriSafe</span>
+          <nav aria-label="Footer" class="flex items-center gap-5">
+            <a href="#privacy" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Privacy</a>
+            <a href="#terms" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Terms</a>
+            <a href="#support" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Support</a>
+          </nav>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+          The product label and local law override anything shown on this website.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var unitBtns = document.querySelectorAll('.unit-btn');
+      var unitSuffix = document.getElementById('unit-suffix-1');
+      unitBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          unitBtns.forEach(function (b) {
+            b.classList.remove('bg-surface', 'text-on-surface', 'shadow-sm');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.add('bg-surface', 'text-on-surface', 'shadow-sm');
+          btn.classList.remove('text-on-surface-variant');
+          if (unitSuffix) {
+            unitSuffix.textContent = btn.getAttribute('data-unit') === 'acres' ? 'ac' : 'ha';
+          }
+        });
+      });
+
+      var addFieldBtn = document.getElementById('add-field-btn');
+      var field2 = document.getElementById('field-2-container');
+      if (addFieldBtn && field2) {
+        addFieldBtn.addEventListener('click', function () {
+          field2.classList.remove('hidden');
+          addFieldBtn.classList.add('hidden');
+        });
+      }
+
+      var layerMap = document.getElementById('layer-map');
+      var layerSat = document.getElementById('layer-sat');
+      var mapImg = document.getElementById('map-img');
+      if (layerMap && layerSat && mapImg) {
+        layerMap.addEventListener('click', function () {
+          layerMap.classList.add('bg-surface', 'text-on-surface', 'shadow-sm');
+          layerMap.classList.remove('text-on-surface-variant');
+          layerSat.classList.remove('bg-surface', 'text-on-surface', 'shadow-sm');
+          layerSat.classList.add('text-on-surface-variant');
+          mapImg.classList.add('opacity-40');
+        });
+        layerSat.addEventListener('click', function () {
+          layerSat.classList.add('bg-surface', 'text-on-surface', 'shadow-sm');
+          layerSat.classList.remove('text-on-surface-variant');
+          layerMap.classList.remove('bg-surface', 'text-on-surface', 'shadow-sm');
+          layerMap.classList.add('text-on-surface-variant');
+          mapImg.classList.remove('opacity-40');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spray Records — AgriSafe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B5E20',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F5E9',
+        'on-primary-container': '#0C5216',
+        'secondary': '#4CAF50',
+        'on-secondary': '#002203',
+        'secondary-container': '#C8FFC0',
+        'on-secondary-container': '#003909',
+        'success': '#1B5E20',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#0C5216',
+        'warning': '#F9A825',
+        'on-warning': '#191D17',
+        'warning-container': '#FFF8E1',
+        'on-warning-container': '#4A2C00',
+        'error': '#C62828',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEBEE',
+        'on-error-container': '#690005',
+        'background': '#F7F8F4',
+        'on-background': '#191D17',
+        'surface': '#FFFFFF',
+        'on-surface': '#191D17',
+        'surface-variant': '#EFF2E9',
+        'on-surface-variant': '#444841',
+        'outline': '#747871',
+        'outline-variant': '#DCE5D6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Logged-In Top Navigation Bar (Records Active) -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+
+        <div class="flex items-center gap-gutter-xl">
+          <a href="#dashboard" class="flex items-center gap-2.5 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">eco</span>
+            </span>
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">AgriSafe</span>
+          </a>
+
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
+            <a href="#dashboard" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Dashboard</span>
+            </a>
+            <a href="#library" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Library</span>
+            </a>
+            <a href="#spray-planner" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Spray Planner</span>
+            </a>
+            <a href="#records" aria-current="page" class="px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Records</span>
+            </a>
+            <a href="#reports" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Reports</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm lg:gap-gutter-md">
+          <div>
+            <label for="nav-farm-selector" class="sr-only">Select Farm</label>
+            <select id="nav-farm-selector" aria-label="Select farm in navbar" class="rounded border border-outline-variant bg-background text-on-surface font-label text-label-md py-2 pl-3 pr-8 hover:border-outline focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change">
+              <option value="sahyadri">Sahyadri Orchards · Nashik</option>
+              <option value="godavari">Godavari Vineyards · Dindori</option>
+              <option value="all">All Farms (2)</option>
+            </select>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface-variant hover:bg-surface-variant hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute top-1 right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-error text-on-error tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">3</span>
+            </span>
+          </button>
+
+          <button type="button" class="flex items-center gap-2 p-1 pr-2 rounded-full hover:bg-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary font-label text-label-md">PK</span>
+            <span class="hidden lg:flex flex-col items-start text-left">
+              <span class="font-label text-label-md text-on-surface">Pradeep Kulkarni</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Farm Owner</span>
+            </span>
+            <span class="material-symbols-outlined text-on-surface-variant text-title-lg" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-lg lg:py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Page Header: Title, Usage Meter + Upgrade Link, + Log Application CTA -->
+      <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-on-background text-balance" data-design-text-token="headline-lg">
+            Spray records
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Immutable log of pesticide applications, weather conditions, and advisor sign-offs.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <!-- Usage Meter -->
+          <div class="bg-surface border border-outline-variant rounded-md px-4 py-2.5 flex items-center gap-4 shadow-sm">
+            <div class="flex flex-col gap-1 min-w-44">
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-label text-label-md text-on-surface tabular-nums">18 of 30 records used</span>
+                <a href="#upgrade" class="font-label text-label-md text-primary hover:underline">Upgrade</a>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-surface-variant overflow-hidden">
+                <div class="h-full w-3/5 rounded-full bg-secondary"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Green + Log application Button -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Log application</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Filter Bar: Field, Date Range, Product, Compliance Status, Search Box -->
+      <section aria-label="Filter spray records" class="bg-surface border border-outline-variant rounded-md p-4 shadow-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+          <div class="lg:col-span-2 flex flex-col gap-1">
+            <label for="rec-field" class="font-label text-label-md text-on-surface-variant">Field</label>
+            <select id="rec-field" class="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="all">All fields</option>
+              <option>Plot B-04</option>
+              <option>Plot A-07</option>
+              <option>Plot A-01</option>
+              <option>Plot C-02</option>
+              <option>Plot D-11</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col gap-1">
+            <label for="rec-date" class="font-label text-label-md text-on-surface-variant">Date range</label>
+            <select id="rec-date" class="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option>Last 30 days</option>
+              <option>Last 90 days</option>
+              <option>Rabi 2026–27</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col gap-1">
+            <label for="rec-product" class="font-label text-label-md text-on-surface-variant">Product</label>
+            <select id="rec-product" class="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="all">All products</option>
+              <option>Mancozeb 75% WP</option>
+              <option>Imidacloprid 17.8% SL</option>
+              <option>Azoxystrobin 23% SC</option>
+              <option>Emamectin Benzoate 5% SG</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col gap-1">
+            <label for="rec-status" class="font-label text-label-md text-on-surface-variant">Compliance</label>
+            <select id="rec-status" class="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="all">All statuses</option>
+              <option value="ok">OK</option>
+              <option value="warning">Warning</option>
+              <option value="blocked">Blocked</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col gap-1">
+            <label for="rec-search" class="font-label text-label-md text-on-surface-variant">Search</label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-title-lg" aria-hidden="true">search</span>
+              <input id="rec-search" type="search" placeholder="Search operator, batch, or notes..." class="w-full rounded border border-outline-variant bg-surface pl-10 pr-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Wide Data Table with Expandable Row Detail -->
+      <section class="bg-surface border border-outline-variant rounded-md shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-variant border-b border-outline-variant">
+                <th scope="col" class="w-10 px-3 py-3"><span class="sr-only">Expand</span></th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Date and time</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Field</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Crop</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Product</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Rate</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Operator</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Compliance flag</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+
+              <!-- Row 1 (Expanded by default) -->
+              <tr class="bg-primary-container/30 hover:bg-surface-variant transition-colors duration-state-change">
+                <td class="px-3 py-3.5 text-center">
+                  <button type="button" class="expand-btn p-1 rounded hover:bg-surface-variant text-on-surface" aria-expanded="true" aria-label="Collapse row details" data-target="detail-1">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">expand_less</span>
+                  </button>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface tabular-nums">09 Dec 2026, 07:30</td>
+                <td class="px-4 py-3.5 font-title text-title-md text-on-surface">Plot B-04</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface">Table Grapes</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface">Dithane M-45 (Mancozeb 75% WP)</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface tabular-nums">2.0 g/L</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface">R. Shinde</td>
+                <td class="px-4 py-3.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container border border-outline-variant font-label text-label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                    <span>OK</span>
+                  </span>
+                </td>
+                <td class="px-4 py-3.5">
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+                    <span>Locked</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- Expandable Row 1 Detail -->
+              <tr id="detail-1" class="bg-background">
+                <td colspan="9" class="p-6">
+                  <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg">
+                    <!-- Weather -->
+                    <div class="md:col-span-3 flex flex-col gap-1.5">
+                      <h3 class="font-label text-label-md text-on-surface-variant">Recorded weather</h3>
+                      <p class="font-body text-body-md text-on-surface tabular-nums">23°C · 62% RH · Wind 6 km/h NE</p>
+                      <p class="font-body text-body-sm text-on-surface-variant">Dry foliage · 0% rain during spray</p>
+                    </div>
+
+                    <!-- Notes -->
+                    <div class="md:col-span-3 flex flex-col gap-1.5">
+                      <h3 class="font-label text-label-md text-on-surface-variant">Applicator notes</h3>
+                      <p class="font-body text-body-sm text-on-surface text-pretty">
+                        Applied morning foliar spray with hollow-cone nozzle at 40 PSI. 30 m canal buffer maintained.
+                      </p>
+                    </div>
+
+                    <!-- Photos -->
+                    <div class="md:col-span-3 flex flex-col gap-1.5">
+                      <h3 class="font-label text-label-md text-on-surface-variant">Field &amp; label photos (2)</h3>
+                      <div class="flex items-center gap-2">
+                        <div class="w-16 h-12 rounded border border-outline-variant overflow-hidden bg-surface">
+                          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1BvvUOHJUDjyLK4SPg4Yip0PSogJlr3J6z0NqQncxq2gPJOTaJSuFfzaV1ABXkBWQ1UWxVSCoksoAiv-OZdKzL4W1qhhlAvWSQUYfIClGWuNcjuSCPREH6IiaTz896AY6DCcaamPOgiDelsqoFdrRaTcKmdHl7dBWldmvK7Th3zlgCwdgYhbLzzmqWGhnmPqIN7WCDy6kaaThRxwgKvaLAucMFEQRx09F91adtrg3F82zthJqQGb-M6g92Q" alt="Plot B-04 spray boundary check" class="w-full h-full object-cover">
+                        </div>
+                        <div class="px-2.5 py-2 rounded border border-outline-variant bg-surface flex items-center gap-1.5">
+                          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">photo_camera</span>
+                          <span class="font-mono text-label-sm text-on-surface">Lot #MH-882</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Audit Trail -->
+                    <div class="md:col-span-3 flex flex-col gap-1.5">
+                      <h3 class="font-label text-label-md text-on-surface-variant">Audit trail</h3>
+                      <ul class="flex flex-col gap-1 font-body text-body-sm text-on-surface-variant tabular-nums">
+                        <li>09 Dec, 07:45 — Logged by R. Shinde (Lic #MH-8821)</li>
+                        <li>09 Dec, 18:10 — Verified &amp; locked by Dr. A. Deshmukh</li>
+                      </ul>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 2 -->
+              <tr class="hover:bg-surface-variant transition-colors duration-state-change">
+                <td class="px-3 py-3.5 text-center">
+                  <button type="button" class="expand-btn p-1 rounded hover:bg-surface-variant text-on-surface-variant" aria-expanded="false" aria-label="Expand row details" data-target="detail-2">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">expand_more</span>
+                  </button>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface tabular-nums">07 Dec 2026, 08:15</td>
+                <td class="px-4 py-3.5 font-title text-title-md text-on-surface">Plot A-07</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface">Pomegranate</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface">Confidor 200 SL (Imidacloprid)</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface tabular-nums">0.5 ml/L</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface">P. Kulkarni</td>
+                <td class="px-4 py-3.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container border border-warning font-label text-label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">warning</span>
+                    <span>Warning</span>
+                  </span>
+                </td>
+                <td class="px-4 py-3.5">
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-md text-primary">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
+                    <span>Editable</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- Row 3 -->
+              <tr class="hover:bg-surface-variant transition-colors duration-state-change">
+                <td class="px-3 py-3.5 text-center">
+                  <button type="button" class="expand-btn p-1 rounded hover:bg-surface-variant text-on-surface-variant" aria-expanded="false" aria-label="Expand row details">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">expand_more</span>
+                  </button>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface tabular-nums">04 Dec 2026, 06:50</td>
+                <td class="px-4 py-3.5 font-title text-title-md text-on-surface">Plot C-02</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface">Chilli</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface">Nuvacron 36% SL</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-error tabular-nums">1.5 ml/L</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface">R. Shinde</td>
+                <td class="px-4 py-3.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container border border-error font-label text-label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">cancel</span>
+                    <span>Blocked</span>
+                  </span>
+                </td>
+                <td class="px-4 py-3.5">
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+                    <span>Locked</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- Row 4 -->
+              <tr class="hover:bg-surface-variant transition-colors duration-state-change">
+                <td class="px-3 py-3.5 text-center">
+                  <button type="button" class="expand-btn p-1 rounded hover:bg-surface-variant text-on-surface-variant" aria-expanded="false" aria-label="Expand row details">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">expand_more</span>
+                  </button>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface tabular-nums">01 Dec 2026, 07:10</td>
+                <td class="px-4 py-3.5 font-title text-title-md text-on-surface">Plot A-01</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface">Tomato</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface">Amistar Top (Azoxystrobin 23% SC)</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface tabular-nums">1.0 ml/L</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface">P. Kulkarni</td>
+                <td class="px-4 py-3.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container border border-outline-variant font-label text-label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                    <span>OK</span>
+                  </span>
+                </td>
+                <td class="px-4 py-3.5">
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+                    <span>Locked</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- Row 5 -->
+              <tr class="hover:bg-surface-variant transition-colors duration-state-change">
+                <td class="px-3 py-3.5 text-center">
+                  <button type="button" class="expand-btn p-1 rounded hover:bg-surface-variant text-on-surface-variant" aria-expanded="false" aria-label="Expand row details">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">expand_more</span>
+                  </button>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface tabular-nums">26 Nov 2026, 08:05</td>
+                <td class="px-4 py-3.5 font-title text-title-md text-on-surface">Plot D-11</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface">Soybean</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface">Proclaim 5% SG (Emamectin)</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface tabular-nums">220 g/ha</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface">R. Shinde</td>
+                <td class="px-4 py-3.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container border border-outline-variant font-label text-label-md">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                    <span>OK</span>
+                  </span>
+                </td>
+                <td class="px-4 py-3.5">
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+                    <span>Locked</span>
+                  </span>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Pagination -->
+      <nav aria-label="Pagination" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
+        <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Showing 1–5 of 18 records</span>
+
+        <div class="flex items-center gap-2">
+          <button type="button" disabled class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-outline-variant bg-surface-variant text-on-surface-variant cursor-not-allowed font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+            <span>Previous</span>
+          </button>
+
+          <div class="flex items-center gap-1 tabular-nums">
+            <button type="button" aria-current="page" class="w-9 h-9 rounded bg-primary text-on-primary font-label text-label-md">1</button>
+            <button type="button" class="w-9 h-9 rounded bg-surface border border-outline-variant text-on-surface hover:bg-surface-variant font-label text-label-md">2</button>
+            <button type="button" class="w-9 h-9 rounded bg-surface border border-outline-variant text-on-surface hover:bg-surface-variant font-label text-label-md">3</button>
+            <button type="button" class="w-9 h-9 rounded bg-surface border border-outline-variant text-on-surface hover:bg-surface-variant font-label text-label-md">4</button>
+          </div>
+
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-variant font-label text-label-md">
+            <span>Next</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </nav>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-surface border-t border-outline-variant mt-auto">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-6">
+          <span class="font-label text-label-md text-on-surface">AgriSafe</span>
+          <nav aria-label="Footer" class="flex items-center gap-5">
+            <a href="#privacy" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Privacy</a>
+            <a href="#terms" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Terms</a>
+            <a href="#support" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Support</a>
+          </nav>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+          The product label and local law override anything shown on this website.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.expand-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-target');
+          if (!targetId) return;
+          var detailRow = document.getElementById(targetId);
+          if (!detailRow) return;
+          var isHidden = detailRow.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!isHidden));
+          btn.querySelector('span').textContent = isHidden ? 'expand_more' : 'expand_less';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

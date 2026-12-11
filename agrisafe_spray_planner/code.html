@@ -1,0 +1,462 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spray Planner — AgriSafe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B5E20',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F5E9',
+        'on-primary-container': '#0C5216',
+        'secondary': '#4CAF50',
+        'on-secondary': '#002203',
+        'secondary-container': '#C8FFC0',
+        'on-secondary-container': '#003909',
+        'success': '#1B5E20',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#0C5216',
+        'warning': '#F9A825',
+        'on-warning': '#191D17',
+        'warning-container': '#FFF8E1',
+        'on-warning-container': '#4A2C00',
+        'error': '#C62828',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEBEE',
+        'on-error-container': '#690005',
+        'background': '#F7F8F4',
+        'on-background': '#191D17',
+        'surface': '#FFFFFF',
+        'on-surface': '#191D17',
+        'surface-variant': '#EFF2E9',
+        'on-surface-variant': '#444841',
+        'outline': '#747871',
+        'outline-variant': '#DCE5D6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Logged-In Top Navigation Bar (Spray Planner Active) -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+
+        <div class="flex items-center gap-gutter-xl">
+          <a href="#dashboard" class="flex items-center gap-2.5 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">eco</span>
+            </span>
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">AgriSafe</span>
+          </a>
+
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
+            <a href="#dashboard" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Dashboard</span>
+            </a>
+            <a href="#library" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Library</span>
+            </a>
+            <a href="#spray-planner" aria-current="page" class="px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Spray Planner</span>
+            </a>
+            <a href="#records" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Records</span>
+            </a>
+            <a href="#reports" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Reports</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm lg:gap-gutter-md">
+          <div>
+            <label for="nav-farm-selector" class="sr-only">Select Farm</label>
+            <select id="nav-farm-selector" aria-label="Select farm in navbar" class="rounded border border-outline-variant bg-background text-on-surface font-label text-label-md py-2 pl-3 pr-8 hover:border-outline focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change">
+              <option value="sahyadri">Sahyadri Orchards · Nashik</option>
+              <option value="godavari">Godavari Vineyards · Dindori</option>
+              <option value="all">All Farms (2)</option>
+            </select>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface-variant hover:bg-surface-variant hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute top-1 right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-error text-on-error tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">3</span>
+            </span>
+          </button>
+
+          <button type="button" class="flex items-center gap-2 p-1 pr-2 rounded-full hover:bg-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary font-label text-label-md">PK</span>
+            <span class="hidden lg:flex flex-col items-start text-left">
+              <span class="font-label text-label-md text-on-surface">Pradeep Kulkarni</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Farm Owner</span>
+            </span>
+            <span class="material-symbols-outlined text-on-surface-variant text-title-lg" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-lg lg:py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Page Header -->
+      <div class="flex flex-col gap-1">
+        <h1 class="font-headline text-headline-lg text-on-background text-balance" data-design-text-token="headline-lg">
+          Spray Planner &amp; Dose Calculator
+        </h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Calculate tank-mix quantities and run CIBRC, PHI, buffer-zone, and weather compliance checks before spraying.
+        </p>
+      </div>
+
+      <!-- Two-Column Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left Card: Plan Details (5 cols) -->
+        <section class="lg:col-span-5 bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-5">
+          <h2 class="font-headline text-headline-sm text-on-surface border-b border-outline-variant pb-3" data-design-text-token="headline-sm">
+            Plan details
+          </h2>
+
+          <form id="planner-form" class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="plan-field" class="font-label text-label-md text-on-surface">Field</label>
+              <select id="plan-field" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option selected>Plot B-04 · Table Grapes (3.8 ha)</option>
+                <option>Plot A-07 · Pomegranate (4.5 ha)</option>
+                <option>Plot A-01 · Tomato (3.2 ha)</option>
+                <option>Plot D-11 · Soybean (6.0 ha)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="flex flex-col gap-1.5">
+                <label for="plan-crop" class="font-label text-label-md text-on-surface">Crop</label>
+                <select id="plan-crop" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option selected>Table Grapes</option>
+                  <option>Pomegranate</option>
+                  <option>Tomato</option>
+                  <option>Cotton</option>
+                  <option>Soybean</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="plan-pest" class="font-label text-label-md text-on-surface">Target pest</label>
+                <select id="plan-pest" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option selected>Mealybug &amp; Thrips</option>
+                  <option>Downy Mildew</option>
+                  <option>Aphids &amp; Jassids</option>
+                  <option>Bollworm</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Searchable Product -->
+            <div class="flex flex-col gap-1.5">
+              <label for="plan-product" class="font-label text-label-md text-on-surface">Product (searchable)</label>
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-title-lg" aria-hidden="true">search</span>
+                <input id="plan-product" list="product-options" value="Dursban 20% EC (Chlorpyrifos 20% EC)" class="w-full rounded border border-outline-variant bg-surface pl-10 pr-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <datalist id="product-options">
+                  <option value="Dursban 20% EC (Chlorpyrifos 20% EC)"></option>
+                  <option value="Amistar Top (Azoxystrobin 23% SC)"></option>
+                  <option value="Confidor 200 SL (Imidacloprid 17.8% SL)"></option>
+                  <option value="Dithane M-45 (Mancozeb 75% WP)"></option>
+                  <option value="Proclaim 5% SG (Emamectin Benzoate 5% SG)"></option>
+                </datalist>
+              </div>
+            </div>
+
+            <!-- Area with Unit Toggle -->
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="plan-area" class="font-label text-label-md text-on-surface">Area</label>
+                <div role="group" aria-label="Area unit" class="inline-flex rounded border border-outline-variant bg-surface-variant p-0.5">
+                  <button type="button" data-unit="ha" class="area-unit-btn px-2.5 py-1 rounded-sm bg-surface text-on-surface shadow-sm font-label text-label-md">ha</button>
+                  <button type="button" data-unit="acres" class="area-unit-btn px-2.5 py-1 rounded-sm text-on-surface-variant font-label text-label-md">acres</button>
+                </div>
+              </div>
+              <div class="relative">
+                <input id="plan-area" type="number" step="0.1" value="3.8" class="w-full rounded border border-outline-variant bg-surface pl-3.5 pr-14 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                <span id="area-unit-label" class="absolute inset-y-0 right-3.5 flex items-center font-label text-label-md text-on-surface-variant">ha</span>
+              </div>
+            </div>
+
+            <!-- Tank Size & Rate -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="flex flex-col gap-1.5">
+                <label for="plan-tank" class="font-label text-label-md text-on-surface">Tank size (L)</label>
+                <div class="relative">
+                  <input id="plan-tank" type="number" value="200" class="w-full rounded border border-outline-variant bg-surface pl-3.5 pr-10 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                  <span class="absolute inset-y-0 right-3.5 flex items-center font-label text-label-md text-on-surface-variant">L</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="plan-rate" class="font-label text-label-md text-on-surface">Rate (ml/L)</label>
+                <div class="relative">
+                  <input id="plan-rate" type="number" step="0.1" value="2.0" class="w-full rounded border border-outline-variant bg-surface pl-3.5 pr-14 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                  <span class="absolute inset-y-0 right-3.5 flex items-center font-label text-label-md text-on-surface-variant">ml/L</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Planned Date -->
+            <div class="flex flex-col gap-1.5">
+              <label for="plan-date" class="font-label text-label-md text-on-surface">Planned date</label>
+              <input id="plan-date" type="date" value="2026-12-10" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+
+            <!-- Green Calculate and Check Button -->
+            <button type="button" id="calc-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-primary text-on-primary hover:bg-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calculate</span>
+              <span>Calculate and check</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Right Column: Results (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Results</h2>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Based on 525 L/ha spray volume</span>
+          </div>
+
+          <!-- Three Large Result Tiles -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
+            <article class="bg-surface border border-outline-variant rounded-md p-5 shadow-sm flex flex-col gap-1.5 h-full">
+              <span class="font-label text-label-md text-on-surface-variant">Product per tank</span>
+              <p id="res-per-tank" class="font-display text-display-lg text-on-surface tabular-nums">400 ml</p>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Per 200 L tank</span>
+            </article>
+
+            <article class="bg-surface border border-outline-variant rounded-md p-5 shadow-sm flex flex-col gap-1.5 h-full">
+              <span class="font-label text-label-md text-on-surface-variant">Number of tanks</span>
+              <p id="res-num-tanks" class="font-display text-display-lg text-on-surface tabular-nums">10</p>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">2,000 L total mix</span>
+            </article>
+
+            <article class="bg-surface border border-outline-variant rounded-md p-5 shadow-sm flex flex-col gap-1.5 h-full">
+              <span class="font-label text-label-md text-on-surface-variant">Total product</span>
+              <p id="res-total" class="font-display text-display-lg text-primary tabular-nums">4.00 L</p>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">For 3.8 ha</span>
+            </article>
+          </div>
+
+          <!-- Compliance Check Card -->
+          <article class="bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+              <h3 class="font-headline text-headline-sm text-on-surface">Compliance check</h3>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container border border-error font-label text-label-md">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">cancel</span>
+                <span>Blocked</span>
+              </span>
+            </header>
+
+            <ul class="flex flex-col divide-y divide-outline-variant">
+              <li class="py-3 flex items-start justify-between gap-3">
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Harvest date vs waiting period</p>
+                  <p class="font-body text-body-sm text-on-surface-variant tabular-nums">21-day PHI clears 31 Dec 2026; harvest planned 08 Jan 2027</p>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container border border-outline-variant font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                  <span>OK</span>
+                </span>
+              </li>
+
+              <li class="py-3 flex items-start justify-between gap-3">
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Applications this season</p>
+                  <p class="font-body text-body-sm text-on-surface-variant tabular-nums">2 of 2 seasonal applications will be reached after this spray</p>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container border border-warning font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">warning</span>
+                  <span>Warning</span>
+                </span>
+              </li>
+
+              <li class="py-3 flex items-start justify-between gap-3">
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Buffer zone</p>
+                  <p class="font-body text-body-sm text-on-surface-variant tabular-nums">30 m setback from Godavari irrigation canal satisfied</p>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container border border-outline-variant font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                  <span>OK</span>
+                </span>
+              </li>
+
+              <li class="pt-3 flex items-start justify-between gap-3">
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Weather limits</p>
+                  <p class="font-body text-body-sm text-error tabular-nums">Forecast wind gusts (18 km/h) exceed 15 km/h drift limit on 10 Dec</p>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container border border-error font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">cancel</span>
+                  <span>Blocked</span>
+                </span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Amber Tank-Mix Warning -->
+          <div role="alert" class="p-4 rounded-md bg-warning-container border border-warning text-on-warning-container flex items-start gap-3">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">warning</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md">Tank-mix compatibility warning</span>
+              <p class="font-body text-body-md text-pretty">
+                Do not mix Chlorpyrifos 20% EC with alkaline copper fungicides or Bordeaux mixture in the same spray tank.
+              </p>
+            </div>
+          </div>
+
+          <!-- Action Buttons at the Bottom -->
+          <div class="flex flex-wrap items-center justify-end gap-gutter-md pt-2">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-surface border border-outline text-on-surface hover:bg-surface-variant font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">bookmark_add</span>
+              <span>Save as plan</span>
+            </button>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary hover:bg-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fact_check</span>
+              <span>Convert to spray record</span>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-surface border-t border-outline-variant mt-auto">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-6">
+          <span class="font-label text-label-md text-on-surface">AgriSafe</span>
+          <nav aria-label="Footer" class="flex items-center gap-5">
+            <a href="#privacy" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Privacy</a>
+            <a href="#terms" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Terms</a>
+            <a href="#support" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Support</a>
+          </nav>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+          The product label and local law override anything shown on this website.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var unitBtns = document.querySelectorAll('.area-unit-btn');
+      var unitLabel = document.getElementById('area-unit-label');
+      var currentUnit = 'ha';
+
+      unitBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          unitBtns.forEach(function (b) {
+            b.classList.remove('bg-surface', 'text-on-surface', 'shadow-sm');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.add('bg-surface', 'text-on-surface', 'shadow-sm');
+          btn.classList.remove('text-on-surface-variant');
+          currentUnit = btn.getAttribute('data-unit');
+          if (unitLabel) unitLabel.textContent = currentUnit;
+        });
+      });
+
+      var calcBtn = document.getElementById('calc-btn');
+      if (calcBtn) {
+        calcBtn.addEventListener('click', function () {
+          var area = parseFloat(document.getElementById('plan-area').value) || 3.8;
+          var areaHa = currentUnit === 'acres' ? area * 0.4047 : area;
+          var tank = parseFloat(document.getElementById('plan-tank').value) || 200;
+          var rate = parseFloat(document.getElementById('plan-rate').value) || 2.0;
+
+          var totalWater = areaHa * 525;
+          var numTanks = Math.max(1, Math.ceil(totalWater / tank));
+          var perTankMl = Math.round(tank * rate);
+          var totalL = ((perTankMl * numTanks) / 1000).toFixed(2);
+
+          document.getElementById('res-per-tank').textContent = perTankMl + ' ml';
+          document.getElementById('res-num-tanks').textContent = String(numTanks);
+          document.getElementById('res-total').textContent = totalL + ' L';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,638 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriSafe — Spray Safely. Stay Legal. Keep Audit-Ready Records.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B5E20',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F5E9',
+        'on-primary-container': '#0C5216',
+        'secondary': '#4CAF50',
+        'on-secondary': '#002203',
+        'secondary-container': '#C8FFC0',
+        'on-secondary-container': '#003909',
+        'success': '#1B5E20',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#0C5216',
+        'warning': '#F9A825',
+        'on-warning': '#191D17',
+        'warning-container': '#FFF8E1',
+        'on-warning-container': '#4A2C00',
+        'error': '#C62828',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEBEE',
+        'on-error-container': '#690005',
+        'background': '#F7F8F4',
+        'on-background': '#191D17',
+        'surface': '#FFFFFF',
+        'on-surface': '#191D17',
+        'surface-variant': '#EFF2E9',
+        'on-surface-variant': '#444841',
+        'outline': '#747871',
+        'outline-variant': '#DCE5D6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Public Top Navbar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+
+        <!-- Left: Logo + Navigation Links -->
+        <div class="flex items-center gap-gutter-xl">
+          <a href="#top" class="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">eco</span>
+            </span>
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">AgriSafe</span>
+          </a>
+
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
+            <a href="#features" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Features</span>
+            </a>
+            <a href="#pricing" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Pricing</span>
+            </a>
+            <a href="#how-it-works" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">How it works</span>
+            </a>
+            <a href="#contact" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Contact</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Right: Language Selector, Login, Get started free -->
+        <div class="flex items-center gap-gutter-sm lg:gap-gutter-md">
+          <div>
+            <label for="lang-select" class="sr-only">Language</label>
+            <select id="lang-select" aria-label="Select language" class="rounded border border-outline-variant bg-background text-on-surface font-label text-label-md py-2 pl-3 pr-8 hover:border-outline focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+              <option value="mr">मराठी (Marathi)</option>
+              <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            </select>
+          </div>
+
+          <a href="#login" class="px-3 py-2 rounded text-on-surface hover:bg-surface-variant font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Login</a>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="#get-started" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Get started free</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 flex flex-col">
+
+      <!-- Hero Section: Two Columns -->
+      <section class="max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-section lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+          <!-- Left Column: Headline, Subheading, CTAs -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <h1 class="font-display text-display-lg text-on-background text-balance" data-design-text-token="display-lg">
+              Spray safely. Stay legal. Keep audit-ready records.
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+              CIBRC-aligned pesticide label checks, tank-mix dose calculations, and pre-harvest interval tracking built for Indian farmers, licensed applicators, and agricultural advisors.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <!-- COMPONENT: button-primary -->
+              <a href="#get-started" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Get started free</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#how-it-works" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-surface border border-outline text-on-surface hover:bg-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">See how it works</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Dashboard Screenshot Mockup in Laptop Frame -->
+          <div class="lg:col-span-6 flex flex-col items-center">
+            <div class="w-full flex flex-col items-center">
+              <!-- Laptop Screen Bezel -->
+              <div class="w-full bg-on-surface rounded-t-lg p-3 shadow-lg border border-outline">
+                <!-- Camera Dot -->
+                <div class="flex justify-center mb-2">
+                  <span class="w-2 h-2 rounded-full bg-outline"></span>
+                </div>
+                <!-- Embedded AgriSafe Dashboard Preview -->
+                <div class="bg-background rounded overflow-hidden border border-outline-variant">
+                  <!-- Mini Navbar -->
+                  <div class="bg-surface border-b border-outline-variant px-3 py-2 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center justify-center w-5 h-5 rounded-sm bg-primary text-on-primary">
+                        <span class="material-symbols-outlined text-body-sm" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">eco</span>
+                      </span>
+                      <span class="font-label text-label-md text-on-surface">AgriSafe</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label text-label-sm">Dashboard</span>
+                      <span class="font-body text-label-sm text-on-surface-variant">Library</span>
+                      <span class="font-body text-label-sm text-on-surface-variant">Planner</span>
+                    </div>
+                  </div>
+                  <!-- Mini KPI Strip -->
+                  <div class="p-3 grid grid-cols-3 gap-2">
+                    <div class="bg-surface border border-outline-variant rounded p-2.5">
+                      <p class="font-body text-label-sm text-on-surface-variant">Cleared Plots</p>
+                      <p class="font-headline text-headline-md text-on-surface tabular-nums">18 / 22</p>
+                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                        <span class="material-symbols-outlined text-label-sm" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                        <span>OK</span>
+                      </span>
+                    </div>
+                    <div class="bg-surface border border-outline-variant rounded p-2.5">
+                      <p class="font-body text-label-sm text-on-surface-variant">PHI Warnings</p>
+                      <p class="font-headline text-headline-md text-on-surface tabular-nums">2</p>
+                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                        <span class="material-symbols-outlined text-label-sm" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">warning</span>
+                        <span>Warning</span>
+                      </span>
+                    </div>
+                    <div class="bg-surface border border-outline-variant rounded p-2.5">
+                      <p class="font-body text-label-sm text-on-surface-variant">Label Blocks</p>
+                      <p class="font-headline text-headline-md text-error tabular-nums">2</p>
+                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">
+                        <span class="material-symbols-outlined text-label-sm" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">cancel</span>
+                        <span>Blocked</span>
+                      </span>
+                    </div>
+                  </div>
+                  <!-- Mini Table Rows -->
+                  <div class="px-3 pb-3">
+                    <div class="bg-surface border border-outline-variant rounded overflow-hidden">
+                      <div class="px-3 py-1.5 bg-surface-variant border-b border-outline-variant flex items-center justify-between">
+                        <span class="font-label text-label-sm text-on-surface-variant">Plot &amp; Product</span>
+                        <span class="font-label text-label-sm text-on-surface-variant">Compliance</span>
+                      </div>
+                      <div class="divide-y divide-outline-variant">
+                        <div class="px-3 py-2 flex items-center justify-between gap-2">
+                          <div>
+                            <p class="font-title text-label-md text-on-surface">Plot B-04 · Table Grapes</p>
+                            <p class="font-mono text-label-sm text-on-surface-variant">Chlorpyrifos 20% EC · 2.5 ml/L</p>
+                          </div>
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">
+                            <span class="material-symbols-outlined text-label-sm" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">cancel</span>
+                            <span>Blocked</span>
+                          </span>
+                        </div>
+                        <div class="px-3 py-2 flex items-center justify-between gap-2">
+                          <div>
+                            <p class="font-title text-label-md text-on-surface">Plot A-07 · Pomegranate</p>
+                            <p class="font-mono text-label-sm text-on-surface-variant">Imidacloprid 17.8% SL · 5d PHI</p>
+                          </div>
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                            <span class="material-symbols-outlined text-label-sm" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">warning</span>
+                            <span>Warning</span>
+                          </span>
+                        </div>
+                        <div class="px-3 py-2 flex items-center justify-between gap-2">
+                          <div>
+                            <p class="font-title text-label-md text-on-surface">Plot A-01 · Tomato</p>
+                            <p class="font-mono text-label-sm text-on-surface-variant">Azoxystrobin 23% SC · Cleared</p>
+                          </div>
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                            <span class="material-symbols-outlined text-label-sm" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                            <span>OK</span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Laptop Base -->
+              <div class="w-11/12 h-3 bg-outline rounded-b-md shadow-md"></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Trust Strip -->
+      <section aria-label="Trust commitment" class="bg-primary-container border-y border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-4 flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
+          <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">verified_user</span>
+          <p class="font-title text-title-lg text-on-primary-container" data-design-text-token="title-lg">
+            Safety information is always free
+          </p>
+          <span class="font-body text-body-md text-on-primary-container" data-design-text-token="body-md">
+            — CIBRC-approved label limits, PHI windows, and toxicity warnings never sit behind a paywall.
+          </span>
+        </div>
+      </section>
+
+      <!-- Features Section: 4 Icon Cards -->
+      <section id="features" class="max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <h2 class="font-headline text-headline-lg text-on-background text-balance" data-design-text-token="headline-lg">
+            Built for compliant spraying from field to audit
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Verify every chemical before mixing, calculate exact tank volumes, and export clean compliance logs.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- Feature 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-3 h-full">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-primary-container text-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span>
+            </span>
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Product &amp; label library</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Search CIBRC-registered formulations by crop, pest, active ingredient, and mandatory PHI/REI intervals.
+            </p>
+          </article>
+
+          <!-- Feature 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-3 h-full">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-primary-container text-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calculate</span>
+            </span>
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Dose calculator</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Convert per-hectare or per-litre label rates into exact tank-mix quantities in ml/L or g/ha without guesswork.
+            </p>
+          </article>
+
+          <!-- Feature 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-3 h-full">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-primary-container text-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">gpp_good</span>
+            </span>
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Compliance checks</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Automatic OK, Warning, and Blocked alerts for dosage overages, unapproved crops, and harvest-date conflicts.
+            </p>
+          </article>
+
+          <!-- Feature 4 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-3 h-full">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-primary-container text-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">description</span>
+            </span>
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Audit-ready reports</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Generate exportable spray registers with batch numbers, applicator licenses, and PHI clearance dates.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- How It Works Section: 4 Numbered Steps -->
+      <section id="how-it-works" class="bg-surface border-y border-outline-variant py-section">
+        <div class="max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-2 max-w-2xl">
+            <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              How AgriSafe works
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Go from farm setup to verified compliance logs in four structured steps.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <div class="bg-background border border-outline-variant rounded-md p-6 flex flex-col gap-3 h-full">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">1</span>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Register</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Create a free account as a farmer, licensed spray applicator, or agricultural advisor.
+              </p>
+            </div>
+
+            <div class="bg-background border border-outline-variant rounded-md p-6 flex flex-col gap-3 h-full">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">2</span>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Set up farm</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Add your plots, acreage, current crops, and expected harvest dates for each block.
+              </p>
+            </div>
+
+            <div class="bg-background border border-outline-variant rounded-md p-6 flex flex-col gap-3 h-full">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">3</span>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Plan a spray</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Pick a CIBRC-registered product, calculate the tank dose, and pass automatic PHI and wind checks.
+              </p>
+            </div>
+
+            <div class="bg-background border border-outline-variant rounded-md p-6 flex flex-col gap-3 h-full">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">4</span>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Log and report</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Record the completed spray with batch details and download buyer-ready compliance reports anytime.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing Preview: 3 Cards (Free, Pro, Advisor) -->
+      <section id="pricing" class="max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <h2 class="font-headline text-headline-lg text-on-background text-balance" data-design-text-token="headline-lg">
+            Simple, transparent pricing
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Start free with full safety and label access. Upgrade when you manage multiple plots or client farms.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Free Plan -->
+          <article class="bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-6 h-full">
+            <div class="flex flex-col gap-4">
+              <div class="flex flex-col gap-1">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Free</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">For individual farmers managing up to 3 plots</p>
+              </div>
+              <div class="flex items-baseline gap-1">
+                <span class="font-display text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">₹0</span>
+                <span class="font-body text-body-md text-on-surface-variant">/ forever</span>
+              </div>
+              <ul class="flex flex-col gap-2.5 pt-2 border-t border-outline-variant">
+                <li class="flex items-center gap-2 font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                  <span>Full CIBRC product &amp; label library</span>
+                </li>
+                <li class="flex items-center gap-2 font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                  <span>Tank-mix dose calculator</span>
+                </li>
+                <li class="flex items-center gap-2 font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                  <span>PHI &amp; compliance status alerts</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#get-started" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded bg-surface border border-outline text-on-surface hover:bg-surface-variant font-label text-label-lg transition-colors duration-state-change">
+              Get started free
+            </a>
+          </article>
+
+          <!-- Pro Plan (Highlighted) -->
+          <article class="bg-surface border-2 border-primary rounded-md p-6 shadow-sm flex flex-col justify-between gap-6 h-full">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Pro</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Most popular</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">For commercial farms &amp; licensed applicators</p>
+              <div class="flex items-baseline gap-1">
+                <span class="font-display text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">₹499</span>
+                <span class="font-body text-body-md text-on-surface-variant">/ month</span>
+              </div>
+              <ul class="flex flex-col gap-2.5 pt-2 border-t border-outline-variant">
+                <li class="flex items-center gap-2 font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                  <span>Unlimited plots &amp; spray schedules</span>
+                </li>
+                <li class="flex items-center gap-2 font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                  <span>Local weather &amp; wind-drift windows</span>
+                </li>
+                <li class="flex items-center gap-2 font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                  <span>Audit-ready PDF &amp; CSV exports</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#get-started" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+              Start Pro trial
+            </a>
+          </article>
+
+          <!-- Advisor Plan -->
+          <article class="bg-surface border border-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-6 h-full">
+            <div class="flex flex-col gap-4">
+              <div class="flex flex-col gap-1">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Advisor</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">For agricultural advisors, FPOs &amp; export collectives</p>
+              </div>
+              <div class="flex items-baseline gap-1">
+                <span class="font-display text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">₹1,999</span>
+                <span class="font-body text-body-md text-on-surface-variant">/ month</span>
+              </div>
+              <ul class="flex flex-col gap-2.5 pt-2 border-t border-outline-variant">
+                <li class="flex items-center gap-2 font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                  <span>Multi-farm oversight dashboard</span>
+                </li>
+                <li class="flex items-center gap-2 font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                  <span>Applicator sign-off &amp; block reviews</span>
+                </li>
+                <li class="flex items-center gap-2 font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                  <span>Bulk buyer &amp; GAP audit packs</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#contact" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded bg-surface border border-outline text-on-surface hover:bg-surface-variant font-label text-label-lg transition-colors duration-state-change">
+              Contact advisor sales
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- FAQ Accordion Section -->
+      <section class="max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin pb-section flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <h2 class="font-headline text-headline-lg text-on-background text-balance" data-design-text-token="headline-lg">
+            Frequently asked questions
+          </h2>
+        </div>
+
+        <div class="bg-surface border border-outline-variant rounded-md divide-y divide-outline-variant">
+          <details class="group p-6" open>
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-lg text-on-surface">
+              <span>Which pesticide regulations does AgriSafe check against?</span>
+              <span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="pt-3 font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+              AgriSafe references Central Insecticides Board &amp; Registration Committee (CIBRC) label claims for approved crops, maximum dosage rates, and Pre-Harvest Intervals (PHI). Always verify the physical product label and state agriculture department advisories before spraying.
+            </p>
+          </details>
+
+          <details class="group p-6">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-lg text-on-surface">
+              <span>Is safety and label information really free?</span>
+              <span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="pt-3 font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+              Yes. Looking up approved formulations, dosage limits, PHI/REI windows, and toxicity warnings is free for every user on every plan.
+            </p>
+          </details>
+
+          <details class="group p-6">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-lg text-on-surface">
+              <span>Can an agricultural advisor oversee multiple client farms?</span>
+              <span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="pt-3 font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+              Yes. Advisors can switch between individual farms or view all managed farms together using the top-bar farm selector, review blocked spray plans, and export consolidated audit logs.
+            </p>
+          </details>
+
+          <details class="group p-6">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-title text-title-lg text-on-surface">
+              <span>What formats are supported for audit-ready reports?</span>
+              <span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="pt-3 font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+              Spray records and PHI clearance summaries export as structured PDF and CSV files suitable for FPO reviews, export packhouses, and IndGAP documentation.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Final Call-to-Action Band in Dark Green -->
+      <section id="get-started" class="bg-primary text-on-primary py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-2 max-w-2xl">
+            <h2 class="font-headline text-headline-lg text-on-primary text-balance" data-design-text-token="headline-lg">
+              Ready for safer, audit-ready spraying this season?
+            </h2>
+            <p class="font-body text-body-lg text-primary-container text-pretty" data-design-text-token="body-lg">
+              Set up your first farm in minutes and keep every spray plan compliant from mixing to harvest.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="#register" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-surface text-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+              Get started free
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Full Footer -->
+    <footer id="contact" class="bg-surface border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-10 flex flex-col gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg">
+          <div class="md:col-span-5 flex flex-col gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">eco</span>
+              </span>
+              <span class="font-headline text-headline-sm text-on-surface">AgriSafe</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant max-w-sm text-pretty">
+              Pesticide compliance, dose calculation, and spray record management for Indian farmers, licensed applicators, and agricultural advisors.
+            </p>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-2">
+            <h3 class="font-label text-label-md text-on-surface">Platform</h3>
+            <a href="#features" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Features</a>
+            <a href="#how-it-works" class="font-body text-body-sm text-on-surface-variant hover:text-primary">How it works</a>
+            <a href="#pricing" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Pricing</a>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-2">
+            <h3 class="font-label text-label-md text-on-surface">Legal &amp; Help</h3>
+            <a href="#privacy" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Privacy</a>
+            <a href="#terms" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Terms</a>
+            <a href="#support" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Support</a>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-2">
+            <h3 class="font-label text-label-md text-on-surface">Support</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">support@agrisafe.in</p>
+            <p class="font-body text-body-sm text-on-surface-variant tabular-nums">Mon–Sat · 07:00–19:00 IST</p>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-outline-variant flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <span class="font-body text-body-sm text-on-surface-variant">© 2026 AgriSafe. All rights reserved.</span>
+          <p class="font-title text-title-md text-on-surface text-pretty">
+            The product label and local law override anything shown on this website.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
